@@ -1,0 +1,57 @@
+{
+  "voice": "en-IN-PrabhatNeural",
+  "nodes": {
+    "start": {
+      "kind": "ask",
+      "text": "Hi! I'm Kumar from Ward 23 sanitation. Today's pickup was missed at your address. First — is your waste segregated, wet and dry kept separate?",
+      "options": [
+        { "label": "Yes, fully segregated", "to": "home" },
+        { "label": "No, it's all mixed together", "to": "mixed" }
+      ]
+    },
+    "mixed": {
+      "kind": "ask",
+      "text": "No worries. Please separate wet food and garden waste from dry paper, plastic and card. Can you do that before the next round?",
+      "options": [
+        { "label": "Sure, I'll separate it now", "to": "home" },
+        { "label": "Too much effort — I'll just toss it out front", "to": "dump" }
+      ]
+    },
+    "home": {
+      "kind": "ask",
+      "text": "Great, that makes this easy. Is someone home to hand over the bags if we arrange a pickup?",
+      "options": [
+        { "label": "Yes, I'm home", "to": "store" },
+        { "label": "No, nobody till evening", "to": "point" }
+      ]
+    },
+    "store": {
+      "kind": "ask",
+      "text": "Perfect. Can you store the bags in a covered bin indoors until tomorrow's round?",
+      "options": [
+        { "label": "Yes, I'll keep them covered", "to": "good" },
+        { "label": "Where's the nearest collection point instead?", "to": "point" }
+      ]
+    },
+    "point": {
+      "kind": "ask",
+      "text": "There's a green collection point 200 metres away, by the bus stop on 3rd Cross. You can drop your segregated bags there anytime today. Want to use it?",
+      "options": [
+        { "label": "Got it, I'll drop them off", "to": "good" },
+        { "label": "Too far — I'll just leave bags on the street", "to": "dump" }
+      ]
+    },
+    "good": {
+      "kind": "end",
+      "outcome": "good",
+      "text": "Excellent. Thank you for working with us!",
+      "detail": "Your waste was stored and handled safely. The street stayed clean, no stray animals, and neighbours kept their trust in the system."
+    },
+    "dump": {
+      "kind": "end",
+      "outcome": "bad",
+      "text": "Please don't do that — but I can't stop you. Take care.",
+      "detail": "Bags sat on the street overnight. Dogs tore them open and scattered garbage everywhere. Cleanliness dropped and neighbours are upset."
+    }
+  }
+}

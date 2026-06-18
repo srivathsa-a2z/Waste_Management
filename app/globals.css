@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ink: #1e3a2b;
+  --green: #16a34a;
+  --green-d: #15803d;
+  --accent: #f97316;
+  --accent-d: #ea580c;
+  --sand: #eaf7ef;
+  --cream: #ffffff;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #cdeedb;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Mobile-first column, centered so it also reads well on a projector. */
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background:
+    radial-gradient(120% 55% at 50% 0%, #d8f0ff 0%, rgba(216, 240, 255, 0) 55%),
+    linear-gradient(170deg, #e7f8ff 0%, #dcf7e4 48%, #c2efd0 100%);
+  box-shadow: 0 0 60px rgba(20, 80, 50, 0.14);
+  overflow: hidden;
+}
+
+/* ---------- claymorphic primitives (muted pastel) ---------- */
+.clay-card {
+  background: var(--cream);
+  border-radius: 26px;
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.7) inset,
+    0 14px 30px -16px rgba(73, 67, 57, 0.4);
+  border: 1px solid rgba(73, 67, 57, 0.06);
+}
+
+.clay-btn {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, #3ddc7a 0%, var(--green) 55%, var(--green-d) 100%);
+  border-radius: 20px;
+  box-shadow:
+    0 6px 0 0 var(--green-d),
+    0 16px 26px -8px rgba(22, 163, 74, 0.6);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.clay-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 0 var(--green-d);
+}
+.clay-btn:disabled {
+  filter: grayscale(0.45) opacity(0.55);
+  box-shadow: 0 6px 0 0 rgba(73, 67, 57, 0.25);
+}
+
+.clay-btn-accent {
+  background: linear-gradient(180deg, #fdba74 0%, var(--accent) 55%, var(--accent-d) 100%);
+  box-shadow:
+    0 6px 0 0 var(--accent-d),
+    0 16px 26px -8px rgba(249, 115, 22, 0.55);
+}
+.clay-btn-accent:active {
+  box-shadow: 0 1px 0 0 var(--accent-d);
+}
+
+.clay-btn-ghost {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--green-d);
+  background: var(--cream);
+  border-radius: 20px;
+  box-shadow: 0 6px 0 0 #bfe6cb, 0 12px 20px -10px rgba(20, 80, 50, 0.3);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.clay-btn-ghost:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 0 #bfe6cb;
+}
+
+/* ---------- juice: shared animation tokens ---------- */
+@keyframes cq-pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes cq-slide-up {
+  0% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes cq-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes cq-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+@keyframes cq-confetti-fall {
+  0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(720px) rotate(540deg); opacity: 0; }
+}
+@keyframes cq-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(127, 154, 120, 0.5); }
+  100% { box-shadow: 0 0 0 16px rgba(127, 154, 120, 0); }
+}
+@keyframes cq-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cq-page {
+  animation: cq-page-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cq-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.cq-bounce { animation: cq-bounce 1.6s ease-in-out infinite; }
+
+/* ---------- ambient world: drifting clouds + falling leaves ---------- */
+@keyframes cq-cloud-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(580px); }
+}
+@keyframes cq-leaf-fall {
+  0% { transform: translateY(-24px) translateX(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.55; }
+  88% { opacity: 0.55; }
+  100% { transform: translateY(100dvh) translateX(42px) rotate(260deg); opacity: 0; }
+}
+.cq-cloud { left: -130px; animation: cq-cloud-drift linear infinite; will-change: transform; }
+.cq-leaf { top: 0; animation: cq-leaf-fall linear infinite; will-change: transform; }
+
+.cq-pop-in { animation: cq-pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.cq-slide-up { animation: cq-slide-up 0.4s ease-out both; }
+.cq-float { animation: cq-float 3.5s ease-in-out infinite; }
+.cq-shake { animation: cq-shake 0.4s ease-in-out; }
+.cq-pulse { animation: cq-pulse-ring 1.4s ease-out infinite; }
+
+.cq-confetti {
+  position: absolute;
+  top: -12px;
+  animation-name: cq-confetti-fall;
+  animation-timing-function: ease-in;
+  animation-iteration-count: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cq-pop-in, .cq-slide-up, .cq-float, .cq-shake, .cq-pulse, .cq-confetti, .cq-page, .cq-bounce, .cq-cloud, .cq-leaf {
+    animation: none;
+  }
+  .cq-leaf { display: none; }
+}

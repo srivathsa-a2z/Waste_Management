@@ -1,0 +1,11 @@
+{
+  "name": "CivicQuest: Ward 23",
+  "short_name": "CivicQuest",
+  "description": "Learn civic responsibility through play.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ecfdf5",
+  "theme_color": "#16a34a",
+  "icons": []
+}
